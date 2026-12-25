@@ -1,0 +1,35 @@
+What the script changes
+The script modifies Brave's settings to improve privacy, reduce unnecessary features, and disable background activity.
+
+It turns off telemetry, usage statistics, Brave's P3A analytics and daily usage ping, URL data collection, and feedback surveys. It also blocks third-party cookies, protects against WebRTC IP leaks, and disables browser sign-in, synchronization, credit card autofill, QUIC, and search suggestions.
+
+It also disables unnecessary Brave features such as Rewards, Wallet, VPN, and AI Chat. Other features, including background mode, media recommendations, shopping lists, promotions, and default-browser notifications, are disabled as well.
+
+DNS over HTTPS remains enabled and set to automatic.
+What the script leaves unchanged
+The script does not interfere with features that you might still need. Incognito mode remains available, SafeSearch is not forced, and Brave Shields and standard Safe Browsing protection remain enabled.
+
+Your password manager, Developer Tools, Tor, printing, spellcheck, and translation features are also left untouched.
+Safety and backups
+The script only modifies Brave's Windows registry policies under HKLM:\SOFTWARE\Policies\BraveSoftware\Brave.
+
+It does not connect to the internet, make network requests, or download anything.
+
+Before making changes, it automatically creates a backup of your existing Brave policy settings and saves it in your Documents folder. The backup filename follows this format: brave-policy-backup-*.reg.
+How to customize it
+You can customize which settings are changed by opening the PowerShell script and editing the $policies list near the beginning.
+
+If there's a setting you don't want to disable, simply comment out its corresponding line.
+
+For example:
+- SyncDisabled: Allows you to keep Brave synchronization enabled.
+- QuicAllowed: Keeps QUIC enabled, which may help if certain websites become slower.
+- AutofillCreditCardEnabled: Keeps credit card autofill available.
+Once you've made your changes, open PowerShell as an administrator, navigate to the folder containing the script, and run:
+
+Set-ExecutionPolicy -Scope Process Bypass -Force
+.\OzempicBrave.ps1
+
+To undo the changes, run:
+
+$env:BRAVE_DEBLOAT='revert'; .\OzempicBrave.ps1
